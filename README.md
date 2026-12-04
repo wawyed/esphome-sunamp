@@ -24,6 +24,8 @@ to do this, ask someone who is.
 
 ## Flashing
 
+You need ESPHome 2026.9.0 or newer. Wireless updates are encrypted with the same `api_key`.
+
 Do this **before** wiring the ESP32 to the Sunamp, and check that it joins your network and appears in
 Home Assistant.
 
@@ -36,7 +38,6 @@ Home Assistant.
    wifi_password: "your Wi-Fi password"
    fallback_password: "at least 8 characters"
    api_key: "a 32-byte base64 key"      # the ESPHome documentation for `api` can generate one
-   ota_password: "a password you choose"
    ```
 
 3. Install it on the ESP32 over USB the first time, with nothing connected to the Sunamp.

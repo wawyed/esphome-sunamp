@@ -1,13 +1,14 @@
 # Sunamp reader for an ESP32 DevKit. See README.md for wiring.
 #
-# Needs these in secrets.yaml: wifi_ssid, wifi_password, fallback_password, api_key, ota_password.
+# Needs these in secrets.yaml: wifi_ssid, wifi_password, fallback_password, api_key.
 
 substitutions:
-  component_source: github://wawyed/esphome-sunamp@1.0.0
+  component_source: github://wawyed/esphome-sunamp@1.0.1
 
 esphome:
   name: sunamp
   friendly_name: Sunamp
+  min_version: 2026.9.0
 
 esp32:
   board: esp32dev
@@ -26,7 +27,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    encryption: # uses the api key
 
 wifi:
   ssid: !secret wifi_ssid
