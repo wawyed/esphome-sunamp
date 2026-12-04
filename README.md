@@ -21,7 +21,6 @@ to do this, ask someone who is.
 - A screw-terminal breakout board and an enclosure (optional, but tidy)
 - A USB power supply and cable for the ESP32
 - Two wires from the Sunamp's control board to the ESP32
-- A 1 kΩ resistor (see Wiring)
 
 ## Flashing
 
@@ -54,10 +53,8 @@ The Sunamp control board has a pin header marked `J8`, with `GND`, `SCL`, `SDA`,
 
 `+5V` is not used. `GPIO16` is marked `RX2` or `P16` on many boards.
 
-**The voltage on `TX` has not been measured**, and ESP32 inputs are rated for 3.3 V. Fit the 1 kΩ
-resistor in the `TX` wire: it limits the current if the voltage is higher, but it does not convert the
-level. The author's own reader is wired without it and works; that does not prove it is safe. If you
-know `TX` is 5 V on your controller, use a level shifter.
+`TX` is a 3.3 V signal, measured on the author's controller, so it connects straight to the ESP32. Only
+one controller has been measured.
 
 **Never connect a computer to the ESP32 while it is wired to the Sunamp.** It would join the Sunamp's
 ground to your computer's, and it is not known whether that side is isolated from the mains. Power the
