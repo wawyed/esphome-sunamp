@@ -1,0 +1,6 @@
+# Compiles the example configuration against the component in this checkout.
+substitutions:
+  component_source: ../components
+
+packages:
+  reader: !include ../sunamp-reader.yaml

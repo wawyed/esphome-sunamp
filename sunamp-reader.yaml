@@ -1,0 +1,86 @@
+# Sunamp reader for an ESP32 DevKit. See README.md for wiring.
+#
+# Needs these in secrets.yaml: wifi_ssid, wifi_password, fallback_password, api_key, ota_password.
+
+substitutions:
+  component_source: github://wawyed/esphome-sunamp@1.0.0
+
+esphome:
+  name: sunamp
+  friendly_name: Sunamp
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+external_components:
+  - source: ${component_source}
+    components: [sunamp]
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Sunamp Fallback"
+    password: !secret fallback_password
+
+captive_portal:
+
+uart:
+  tx_pin: GPIO17 # not connected
+  rx_pin: GPIO16 # from the Sunamp's TX
+  baud_rate: 9600
+
+sensor:
+  - platform: sunamp
+    # Every line from the Sunamp as a text sensor, for finding out what your controller sends.
+    # It adds many database rows, so leave it off normally.
+    # raw:
+    #   name: Sunamp raw
+    sensors:
+      - sunamp_id: temp1
+        name: Temp 1
+        device_class: temperature
+        unit_of_measurement: "°C"
+        accuracy_decimals: 2
+        state_class: measurement
+      - sunamp_id: temp2
+        name: Temp 2
+        device_class: temperature
+        unit_of_measurement: "°C"
+        accuracy_decimals: 2
+        state_class: measurement
+      - sunamp_id: temp3
+        name: Temp 3
+        device_class: temperature
+        unit_of_measurement: "°C"
+        accuracy_decimals: 2
+        state_class: measurement
+      - sunamp_id: tempAvg
+        name: Temp Avg
+        device_class: temperature
+        unit_of_measurement: "°C"
+        accuracy_decimals: 2
+        state_class: measurement
+      - sunamp_id: SOC
+        name: SOC
+        unit_of_measurement: "%"
+        accuracy_decimals: 0
+        state_class: measurement
+        filters:
+          - multiply: 25
+      - sunamp_id: CHG
+        name: Charge demand
+        accuracy_decimals: 0
+        state_class: measurement
