@@ -62,7 +62,7 @@ ESP32 from a USB power supply and update it over Wi-Fi.
 
 ![The J8 header on the Sunamp control board](docs/images/sunamp-j8.jpg)
 
-*The `J8` header. The angle hides which pins the plugs are on: follow the table.*
+*The `J8` header. The wires go to `TX` and `GND`; the angle of the photo makes that hard to see.*
 
 ![ESP32 on a screw-terminal board](docs/images/esp32-box.jpg)
 
