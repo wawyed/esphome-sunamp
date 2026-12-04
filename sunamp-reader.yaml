@@ -55,24 +55,30 @@ sensor:
         unit_of_measurement: "°C"
         accuracy_decimals: 2
         state_class: measurement
+        filters: &stale
+          # unknown, not the last value, if the Sunamp stops sending
+          - timeout: 60s
       - sunamp_id: temp2
         name: Temp 2
         device_class: temperature
         unit_of_measurement: "°C"
         accuracy_decimals: 2
         state_class: measurement
+        filters: *stale
       - sunamp_id: temp3
         name: Temp 3
         device_class: temperature
         unit_of_measurement: "°C"
         accuracy_decimals: 2
         state_class: measurement
+        filters: *stale
       - sunamp_id: tempAvg
         name: Temp Avg
         device_class: temperature
         unit_of_measurement: "°C"
         accuracy_decimals: 2
         state_class: measurement
+        filters: *stale
       - sunamp_id: SOC
         name: SOC
         unit_of_measurement: "%"
@@ -80,7 +86,9 @@ sensor:
         state_class: measurement
         filters:
           - multiply: 25
+          - timeout: 60s
       - sunamp_id: CHG
         name: Charge demand
         accuracy_decimals: 0
         state_class: measurement
+        filters: *stale

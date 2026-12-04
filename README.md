@@ -21,32 +21,12 @@ to do this, ask someone who is.
 - A screw-terminal breakout board and an enclosure (optional, but tidy)
 - A USB power supply and cable for the ESP32
 - Two wires from the Sunamp's control board to the ESP32
-- A 1 kΩ resistor (optional, see below)
-
-## Wiring
-
-The Sunamp control board has a pin header marked `J8`, with `GND`, `SCL`, `SDA`, `RX`, `TX` and `+5V`.
-
-| Sunamp `J8` | ESP32    |
-| ----------- | -------- |
-| `TX`        | `GPIO16` |
-| `GND`       | `GND`    |
-
-`+5V` is not used. `GPIO16` is marked `RX2` or `P16` on many boards.
-
-The voltage on `TX` has not been measured. The author's reader is wired directly and works, but ESP32
-inputs are rated for 3.3 V. A 1 kΩ resistor in the `TX` wire limits the current if it is higher; the
-author has not tried this.
-
-![The J8 header on the Sunamp control board](docs/images/sunamp-j8.jpg)
-
-*The `J8` header. The angle hides which pins the plugs are on: follow the table.*
-
-![ESP32 on a screw-terminal board](docs/images/esp32-box.jpg)
-
-*The ESP32 in its box, to show the parts. Follow the table, not the wire positions in this photo.*
+- A 1 kΩ resistor (see Wiring)
 
 ## Flashing
+
+Do this **before** wiring the ESP32 to the Sunamp, and check that it joins your network and appears in
+Home Assistant.
 
 1. In the ESPHome dashboard, create a new device and replace its configuration with
    [`sunamp-reader.yaml`](sunamp-reader.yaml).
@@ -60,8 +40,36 @@ author has not tried this.
    ota_password: "a password you choose"
    ```
 
-3. Install it on the ESP32 over USB the first time.
+3. Install it on the ESP32 over USB the first time, with nothing connected to the Sunamp.
 4. Home Assistant finds the device by itself. Add it and give it the API key.
+
+## Wiring
+
+The Sunamp control board has a pin header marked `J8`, with `GND`, `SCL`, `SDA`, `RX`, `TX` and `+5V`.
+
+| Sunamp `J8` | ESP32    |
+| ----------- | -------- |
+| `TX`        | `GPIO16` |
+| `GND`       | `GND`    |
+
+`+5V` is not used. `GPIO16` is marked `RX2` or `P16` on many boards.
+
+**The voltage on `TX` has not been measured**, and ESP32 inputs are rated for 3.3 V. Fit the 1 kΩ
+resistor in the `TX` wire: it limits the current if the voltage is higher, but it does not convert the
+level. The author's own reader is wired without it and works; that does not prove it is safe. If you
+know `TX` is 5 V on your controller, use a level shifter.
+
+**Never connect a computer to the ESP32 while it is wired to the Sunamp.** It would join the Sunamp's
+ground to your computer's, and it is not known whether that side is isolated from the mains. Power the
+ESP32 from a USB power supply and update it over Wi-Fi.
+
+![The J8 header on the Sunamp control board](docs/images/sunamp-j8.jpg)
+
+*The `J8` header. The angle hides which pins the plugs are on: follow the table.*
+
+![ESP32 on a screw-terminal board](docs/images/esp32-box.jpg)
+
+*The ESP32 in its box, to show the parts. Follow the table, not the wire positions in this photo.*
 
 ## What you get
 
@@ -73,6 +81,8 @@ author has not tried this.
 | Temp Avg         | Average of the three                                            |
 | SOC              | The controller's own charge level, in steps of 25 %             |
 | Charge demand    | 1 while the controller is asking for heat, otherwise 0          |
+
+A reading becomes unknown if nothing arrives from the Sunamp for 60 seconds.
 
 The three sensors sit inside the phase change material, so they do not read like a water tank's: the
 temperature stays nearly level for a long time while the material melts or sets. The positions above
