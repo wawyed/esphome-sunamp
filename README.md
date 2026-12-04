@@ -68,6 +68,9 @@ ESP32 from a USB power supply and update it over Wi-Fi.
 
 *The ESP32 in its box, to show the parts. Follow the table, not the wire positions in this photo.*
 
+**No readings?** The ESPHome log should show a `raw:` line about every 10 seconds. If it shows none,
+check that the two plugs on `J8` are not swapped and are on `TX`, not `RX`.
+
 ## What you get
 
 | Entity           | Meaning                                                         |
