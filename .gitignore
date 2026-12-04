@@ -1,0 +1,6 @@
+.venv/
+.esphome/
+secrets.yaml
+!tests/secrets.yaml
+test_parser
+.superpowers/
