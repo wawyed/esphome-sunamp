@@ -89,6 +89,9 @@ The three sensors sit inside the phase change material, so they do not read like
 temperature stays nearly level for a long time while the material melts or sets. The positions above
 are those of the Thermino 210 xPlus.
 
+To show these on a dashboard, see [Sunamp Card](https://github.com/wawyed/sunamp-card): give it Temp 3, Temp 2
+and Temp 1 as its `temperatures`, top to bottom.
+
 ## The serial data
 
 The controller sends a line about every 10 seconds at 9600 baud. An example, with a field that may
